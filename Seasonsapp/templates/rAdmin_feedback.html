@@ -1,0 +1,38 @@
+{% extends 'base.html' %} {% block title %}{{super()}} - Feedback Admin {%
+endblock%} {% block content %}
+<h1>All Feedback</h1>
+
+{% if error %}
+<p class="error">{{error}}</p>
+{% endif %}
+<table class="table table-striped table-bordered">
+    <tbody class="table-dark">
+    <tr>
+        <th>Rating</th>
+        <th>Comments</th>
+        <th>Delete</th>
+    </tr>
+    {% for feedback in feedbacks %}
+    <tr>
+        <td>{{ feedback.rating }}</td>
+        <td>{{ feedback.comment }}</td>
+        <td class="delete-button">
+        <form action="{{url_for('feedbackr')}}" method="POST">
+            <input name="feedbackId" type="hidden" value="{{feedback.id}}" />
+            <input name="requestMethod" type="hidden" value="DELETE" />
+
+            <button class="btn btn-danger rounded-circle p-3 lh-1 box-shadow shadow" type="submit" name="submit" value="Submit">X</button>
+        </form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+
+{% if not feedbacks %}
+<p class="text-muted">No feedback entries yet.</p>
+{% endif %}
+
+</table>
+
+{% endblock %}
+

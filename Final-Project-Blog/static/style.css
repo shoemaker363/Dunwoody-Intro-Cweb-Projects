@@ -1,0 +1,345 @@
+/* Spinner dimensions as CSS variable */
+:root {
+    --spinner-dimensions: 50px;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: aquamarine;
+    text-align: center;
+    padding: 40px;
+
+}
+
+h1 {
+    font-size: 4em;
+    padding: 10px;
+}
+
+h2 { 
+    font-size: 3em;
+    color:#f7f70a;
+    padding: 10px;
+}
+
+p {
+    font-size: 2em;
+    padding: 10px;
+}
+
+.p1 {
+    font-size: 1.5em;
+    color:#f8f8f6;
+    padding: 10px;
+}
+
+a {
+    font-size: 2em;
+    color: #da21bb;
+}
+
+
+head {
+    text-align: center;
+    padding: 10px;
+}
+
+footer {
+    background-color: #272726e7;
+    text-align: center;
+    color: #ece6e6;
+    padding: 25px;
+}
+
+.meat {
+
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.topic {
+    font-size: 2em;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.idea {
+    font-size: 2em;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.remove {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}   
+
+.change {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.who {
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.whoCom {
+    background-color: #f9e79f;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.content {
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.btn.btn-light {
+    font-size: .6em;
+}
+
+.btn.btn-outline-success {
+    font-size: .8em;
+    color: #f50e5b;    
+}
+
+.btn.btn-secondary {
+    font-size: 1em;
+}
+
+.btn.btn-warning {
+    font-size: .8em;
+}
+
+.btn.btn-primary {
+    font-size: 1.4em;
+}
+
+.btn.btn-success {
+    font-size: .7em;
+}
+
+.btn.btn-dark {
+    font-size: 1em;
+}
+.navbar-brand {
+    font-size: 2em;
+    color: azure;
+}
+
+.nav-link {
+    font-size: 1.5em;
+    color: azure;
+}
+
+.spinner-eff {
+    position: relative;
+    width: fit-content;
+    height: fit-content;
+    animation-duration: 300s;
+    animation-name: square;
+    animation-iteration-count: infinite;
+}
+
+.spinner-eff::before,
+.spinner-eff::after {
+    content: "";
+    display: block;
+}
+
+.spinners-container { 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 80%;
+}
+
+.spinner-block {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Keyframes for spinner animation */
+@keyframes scale-rotate {
+    from {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.9;
+        background-color: #f8f8f6;
+    }
+
+    12.5% {
+        transform: scale(15) rotate(45deg);
+        opacity: 0.68;
+        background-color: #f50e1a;
+    }
+
+    25% {
+        transform: scale(1) rotate(90deg);
+        opacity: 0.46;
+        background-color: #f0f;
+    }
+
+    37.5% {
+        transform: scale(15) rotate(135deg);
+        opacity: 0.24;
+        background-color: #320ae4;
+    }
+
+    50% {
+        transform: scale(1) rotate(180deg);
+        opacity: 0.02;
+        background-color: #029751;
+    }
+
+    62.5% {
+        transform: scale(15) rotate(225deg);
+        opacity: 0.24;
+        background-color: #22fd05;
+    }
+
+    75% {
+        transform: scale(1) rotate(270deg);
+        opacity: 0.46;
+        background-color: #f7f70a;
+    }
+
+    87.5% {
+        transform: scale(15) rotate(315deg);
+        opacity: 0.68;
+        background-color: #ec9c08;
+    }
+
+    to { 
+        transform: scale(1) rotate(360deg);
+        opacity: 1;
+        background-color: #ff0404;
+    }
+}
+
+.spinner-eff-1 .square {
+    border: solid 5px #f0f;
+    width: var(--spinner-dimensions, 50px);
+    height: var(--spinner-dimensions, 50px);
+    transform: scale(1) rotate(0deg);
+    transform-origin: center center;
+    animation: scale-rotate 1s linear infinite;
+}
+
+.spinner-eff-1 .rhombus {
+    border: solid 5px #f7f70a;
+    height: 100px;
+    aspect-ratio: 1;
+    clip-path: polygon(50% 0,100% 50%,50% 100%, 0 50%,50% 0, 50% var(--b), var(--b) 50%, 50% calc(100% - var(--b)), calc(100% - var(--b)) 50%, 50% var(--b));
+    transform: scale(1) rotate(0deg);
+    transform-origin: center center;
+    animation: scale-rotate 2.5s linear infinite;
+}
+
+
+.spinner-eff-1 .arrow {
+    border: solid 5px #320ae4;
+  --t: 45%; 
+  --h: 40%; 
+  
+  aspect-ratio: 3/2;
+  width: 250px;
+  clip-path: polygon(0 calc(50% - var(--t)/2),calc(100% - var(--h)) calc(50% - var(--t)/2),calc(100% - var(--h)) 0,100% 50%,calc(100% - var(--h)) 100%,calc(100% - var(--h)) calc(50% + var(--t)/2),0 calc(50% + var(--t)/2));
+  transform: scale(1) rotate(0deg);
+  transform-origin: center center;
+  animation: scale-rotate 6.3s linear infinite;
+}
+
+.spinner-eff-1 .starburst {
+  width: 200px; 
+  aspect-ratio: 1;
+  clip-path: polygon(100% 50%,79.94% 51.88%,99.61% 56.27%,79.47% 55.62%,98.43% 62.43%,78.53% 59.27%,96.49% 68.41%,77.14% 62.77%,93.82% 74.09%,75.33% 66.07%,90.45% 79.39%,73.12% 69.12%,86.45% 84.23%,70.54% 71.87%,81.87% 88.53%,67.63% 74.27%,76.79% 92.22%,64.45% 76.29%,71.29% 95.24%,61.04% 77.89%,65.45% 97.55%,57.46% 79.06%,59.37% 99.11%,53.76% 79.76%,53.14% 99.9%,50% 80%,46.86% 99.9%,46.24% 79.76%,40.63% 99.11%,42.54% 79.06%,34.55% 97.55%,38.96% 77.89%,28.71% 95.24%,35.55% 76.29%,23.21% 92.22%,32.37% 74.27%,18.13% 88.53%,29.46% 71.87%,13.55% 84.23%,26.88% 69.12%,9.55% 79.39%,24.67% 66.07%,6.18% 74.09%,22.86% 62.77%,3.51% 68.41%,21.47% 59.27%,1.57% 62.43%,20.53% 55.62%,0.39% 56.27%,20.06% 51.88%,0% 50%,20.06% 48.12%,0.39% 43.73%,20.53% 44.38%,1.57% 37.57%,21.47% 40.73%,3.51% 31.59%,22.86% 37.23%,6.18% 25.91%,24.67% 33.93%,9.55% 20.61%,26.88% 30.88%,13.55% 15.77%,29.46% 28.13%,18.13% 11.47%,32.37% 25.73%,23.21% 7.78%,35.55% 23.71%,28.71% 4.76%,38.96% 22.11%,34.55% 2.45%,42.54% 20.94%,40.63% 0.89%,46.24% 20.24%,46.86% 0.1%,50% 20%,53.14% 0.1%,53.76% 20.24%,59.37% 0.89%,57.46% 20.94%,65.45% 2.45%,61.04% 22.11%,71.29% 4.76%,64.45% 23.71%,76.79% 7.78%,67.63% 25.73%,81.87% 11.47%,70.54% 28.13%,86.45% 15.77%,73.12% 30.88%,90.45% 20.61%,75.33% 33.93%,93.82% 25.91%,77.14% 37.23%,96.49% 31.59%,78.53% 40.73%,98.43% 37.57%,79.47% 44.38%,99.61% 43.73%,79.94% 48.12%,100% 50%,79.94% 51.88%,calc(79.94% - 11.98px) calc(51.88% - 0.75px),calc(100% - 20px) calc(50% - 0px),calc(79.94% - 11.98px) calc(48.12% - -0.75px),calc(99.61% - 19.84px) calc(43.73% - -2.51px),calc(79.47% - 11.79px) calc(44.38% - -2.25px),calc(98.43% - 19.37px) calc(37.57% - -4.97px),calc(78.53% - 11.41px) calc(40.73% - -3.71px),calc(96.49% - 18.6px) calc(31.59% - -7.36px),calc(77.14% - 10.86px) calc(37.23% - -5.11px),calc(93.82% - 17.53px) calc(25.91% - -9.64px),calc(75.33% - 10.13px) calc(33.93% - -6.43px),calc(90.45% - 16.18px) calc(20.61% - -11.76px),calc(73.12% - 9.25px) calc(30.88% - -7.65px),calc(86.45% - 14.58px) calc(15.77% - -13.69px),calc(70.54% - 8.21px) calc(28.13% - -8.75px),calc(81.87% - 12.75px) calc(11.47% - -15.41px),calc(67.63% - 7.05px) calc(25.73% - -9.71px),calc(76.79% - 10.72px) calc(7.78% - -16.89px),calc(64.45% - 5.78px) calc(23.71% - -10.52px),calc(71.29% - 8.52px) calc(4.76% - -18.1px),calc(61.04% - 4.42px) calc(22.11% - -11.16px),calc(65.45% - 6.18px) calc(2.45% - -19.02px),calc(57.46% - 2.98px) calc(20.94% - -11.62px),calc(59.37% - 3.75px) calc(0.89% - -19.65px),calc(53.76% - 1.5px) calc(20.24% - -11.91px),calc(53.14% - 1.26px) calc(0.1% - -19.96px),calc(50% - 0px) calc(20% - -12px),calc(46.86% - -1.26px) calc(0.1% - -19.96px),calc(46.24% - -1.5px) calc(20.24% - -11.91px),calc(40.63% - -3.75px) calc(0.89% - -19.65px),calc(42.54% - -2.98px) calc(20.94% - -11.62px),calc(34.55% - -6.18px) calc(2.45% - -19.02px),calc(38.96% - -4.42px) calc(22.11% - -11.16px),calc(28.71% - -8.52px) calc(4.76% - -18.1px),calc(35.55% - -5.78px) calc(23.71% - -10.52px),calc(23.21% - -10.72px) calc(7.78% - -16.89px),calc(32.37% - -7.05px) calc(25.73% - -9.71px),calc(18.13% - -12.75px) calc(11.47% - -15.41px),calc(29.46% - -8.21px) calc(28.13% - -8.75px),calc(13.55% - -14.58px) calc(15.77% - -13.69px),calc(26.88% - -9.25px) calc(30.88% - -7.65px),calc(9.55% - -16.18px) calc(20.61% - -11.76px),calc(24.67% - -10.13px) calc(33.93% - -6.43px),calc(6.18% - -17.53px) calc(25.91% - -9.64px),calc(22.86% - -10.86px) calc(37.23% - -5.11px),calc(3.51% - -18.6px) calc(31.59% - -7.36px),calc(21.47% - -11.41px) calc(40.73% - -3.71px),calc(1.57% - -19.37px) calc(37.57% - -4.97px),calc(20.53% - -11.79px) calc(44.38% - -2.25px),calc(0.39% - -19.84px) calc(43.73% - -2.51px),calc(20.06% - -11.98px) calc(48.12% - -0.75px),calc(0% - -20px) calc(50% - 0px),calc(20.06% - -11.98px) calc(51.88% - 0.75px),calc(0.39% - -19.84px) calc(56.27% - 2.51px),calc(20.53% - -11.79px) calc(55.62% - 2.25px),calc(1.57% - -19.37px) calc(62.43% - 4.97px),calc(21.47% - -11.41px) calc(59.27% - 3.71px),calc(3.51% - -18.6px) calc(68.41% - 7.36px),calc(22.86% - -10.86px) calc(62.77% - 5.11px),calc(6.18% - -17.53px) calc(74.09% - 9.64px),calc(24.67% - -10.13px) calc(66.07% - 6.43px),calc(9.55% - -16.18px) calc(79.39% - 11.76px),calc(26.88% - -9.25px) calc(69.12% - 7.65px),calc(13.55% - -14.58px) calc(84.23% - 13.69px),calc(29.46% - -8.21px) calc(71.87% - 8.75px),calc(18.13% - -12.75px) calc(88.53% - 15.41px),calc(32.37% - -7.05px) calc(74.27% - 9.71px),calc(23.21% - -10.72px) calc(92.22% - 16.89px),calc(35.55% - -5.78px) calc(76.29% - 10.52px),calc(28.71% - -8.52px) calc(95.24% - 18.1px),calc(38.96% - -4.42px) calc(77.89% - 11.16px),calc(34.55% - -6.18px) calc(97.55% - 19.02px),calc(42.54% - -2.98px) calc(79.06% - 11.62px),calc(40.63% - -3.75px) calc(99.11% - 19.65px),calc(46.24% - -1.5px) calc(79.76% - 11.91px),calc(46.86% - -1.26px) calc(99.9% - 19.96px),calc(50% - 0px) calc(80% - 12px),calc(53.14% - 1.26px) calc(99.9% - 19.96px),calc(53.76% - 1.5px) calc(79.76% - 11.91px),calc(59.37% - 3.75px) calc(99.11% - 19.65px),calc(57.46% - 2.98px) calc(79.06% - 11.62px),calc(65.45% - 6.18px) calc(97.55% - 19.02px),calc(61.04% - 4.42px) calc(77.89% - 11.16px),calc(71.29% - 8.52px) calc(95.24% - 18.1px),calc(64.45% - 5.78px) calc(76.29% - 10.52px),calc(76.79% - 10.72px) calc(92.22% - 16.89px),calc(67.63% - 7.05px) calc(74.27% - 9.71px),calc(81.87% - 12.75px) calc(88.53% - 15.41px),calc(70.54% - 8.21px) calc(71.87% - 8.75px),calc(86.45% - 14.58px) calc(84.23% - 13.69px),calc(73.12% - 9.25px) calc(69.12% - 7.65px),calc(90.45% - 16.18px) calc(79.39% - 11.76px),calc(75.33% - 10.13px) calc(66.07% - 6.43px),calc(93.82% - 17.53px) calc(74.09% - 9.64px),calc(77.14% - 10.86px) calc(62.77% - 5.11px),calc(96.49% - 18.6px) calc(68.41% - 7.36px),calc(78.53% - 11.41px) calc(59.27% - 3.71px),calc(98.43% - 19.37px) calc(62.43% - 4.97px),calc(79.47% - 11.79px) calc(55.62% - 2.25px),calc(99.61% - 19.84px) calc(56.27% - 2.51px),calc(79.94% - 11.98px) calc(51.88% - 0.75px),calc(100% - 20px) calc(50% - 0px));
+
+  transform: scale(1) rotate(0deg);
+  transform-origin: center center;
+  animation: scale-rotate 4.5s linear infinite;
+}
+
+
+.spinner-eff-1 .wavy-line {
+  --s: 44px; 
+  --b: 16px; 
+  --m: 0.4; 
+  
+  border: solid 5px #f50e5b;
+  --R: calc(var(--s)*sqrt(var(--m)*var(--m) + 1) + var(--b)/2);
+  height: calc(2*var(--R));
+  width: 100%;
+  --_g: #0000 calc(99% - var(--b)), #000 calc(101% - var(--b)) 99%, #0000 101%;
+  mask:
+    radial-gradient(var(--R) at left 50% bottom calc(-1*var(--m)*var(--s)), var(--_g)) 
+     calc(50% - 2*var(--s)) calc(50% - var(--s)/2 - var(--b)/2)/calc(4*var(--s)) calc(var(--s) + var(--b)) repeat-x,
+    radial-gradient(var(--R) at left 50% top calc(-1*var(--m)*var(--s)),var(--_g)) 
+     50% calc(50% + var(--s)/2 + var(--b)/2)/calc(4*var(--s)) calc(var(--s) + var(--b)) repeat-x;
+
+  
+  transform: scale(1) rotate(0deg);
+  transform-origin: right;
+  animation: scale-rotate 1.5s linear infinite;   
+}
+.spinner-eff-1 .circle {
+    border: solid 5px;
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    transform: scale(1) rotate(0deg);
+    transform-origin: center center;
+    animation: scale-rotate 3s linear infinite;
+}
+
+.spinner-eff-1 .oval {
+    border: solid 5px;
+    height: 2.5px;
+    width: 5px;
+    border-radius: 50%;
+
+    transform: scale(1) rotate(0deg);
+    transform-origin: center center;
+    animation: scale-rotate 7s linear infinite; 
+}
+
+.spinner-eff-1 .trapezoid {
+    border-bottom: solid 5px;
+    border-left: 2.5px solid;
+    border-right: 2.5px solid;
+    height: 0;
+    width: 125px;
+
+    transform: scale(1) rotate(0deg);
+    transform-origin: center center;
+    animation: scale-rotate 1.6s linear infinite;
+}
+
+.spinner-eff-1 .triangle {
+    width: 0;
+    height: 0;
+
+    border-left: 2.5px solid;
+    border-right: 2.5px solid;
+    border-top: 5px solid; 
+
+    transform: scale(1) rotate(0deg);
+    transform-origin: left;
+    animation: scale-rotate 1.5s linear infinite;
+}
+

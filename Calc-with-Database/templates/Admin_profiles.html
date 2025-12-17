@@ -1,0 +1,82 @@
+{% extends 'base.html' %} {% block title %}{{super()}} - Profile Admin {% endblock %}
+{% block content %}
+<div class="container">
+    <h1>Calculation Admin History</h1>
+    
+    {% if error %}
+    <p class="error">{{error}}</p>
+    {% endif %}
+
+        <a href="{{ url_for('admin_profiles_deleteFirst') }}">Remove first</a>
+
+
+
+    <div>
+
+        <table class="table table-striped table-bordered">
+                
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Equation</th>
+                    <th>Result</th>
+                    <th>Time</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                {% for profile in profiles %}
+                <tr>
+                    <td>{{ profile.id }}</td>
+                    <td>{{ profile.equation }}</td>
+                    <td>{{ profile.eval }}</td>
+                    <td>{{ profile.timestamp }}</td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% if not profiles %}
+    <p class="text-muted">No Bueno</p>
+    {% endif %}
+    </div>
+    
+        
+    <a href="{{ url_for('admin_profiles_appendcomments') }}">????</a>   
+    <div>
+
+        <table class="table table-striped table-bordered">
+                
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Feelings on Calculators</th>
+                    <th>Thoughts on Calculators</th>
+                    <th>Time</th>
+                    <th>Editor</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in user %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.like }}</td>
+                    <td>{{ user.comments }}</td>
+                    <td>{{ user.created_at }}</td>
+                    <td>
+                        <a href="{{url_for('admin_profiles_edit')}}?userId={{user.id}}"
+                        ><button>Edit</button></a>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% if not user %}
+    <p class="text-muted">No Reviews</p>
+    {% endif %}
+    </div>
+</div>
+{% endblock %}

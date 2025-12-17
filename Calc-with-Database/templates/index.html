@@ -1,0 +1,78 @@
+{% extends "base.html" %}        
+
+{% block title %}Calculator{% endblock %}
+
+
+{% block head_css %}
+     <link rel="stylesheet" href="{{ url_for('static', filename='stylecalc.css') }}">
+{% endblock %}
+
+
+{% block content %}
+<head>
+<h1>Math</h1>
+</head>
+<body>
+    <form novalidate id="novalidateForm" action="{{url_for('calc') }}" method="post">
+       
+        <div class="calculator">
+            <input type="hidden" id="eval" name="eval">
+            <input type="hidden" id="equation" name="equation">
+            <input type="text" id="result" readonly>
+            <div class="buttons">
+                <button type="button" class="clear">C</button>
+                <button type="button" class="operator">/</button>
+                <button type="button" class="operator">*</button>
+                <button type="button" class="operator">-</button>
+                <button type="button" class="number">7</button>
+                <button type="button" class="number">8</button>
+                <button type="button" class="number">9</button>
+                <button type="button" class="operator">+</button>
+                <button type="button" class="number">4</button>
+                <button type="button" class="number">5</button>
+                <button type="button" class="number">6</button>
+                <button type="button" class="equals">=</button>
+                <button type="button" class="number">1</button>
+                <button type="button" class="number">2</button>
+                <button type="button" class="number">3</button>
+                <button type="button" class="number">0</button>
+                <button type="button" class="decimal">.</button>
+            </div>
+
+            
+        </div>
+        
+    </form>
+    <div id="result"></div>
+
+    <script src="{{ url_for('static', filename='coder.js') }}">
+    </script>
+
+</body>
+<footer>
+    
+    <form id="review" action="" method="post">
+        <div>
+
+        <label for="like">You like calculators?</label>
+        <br>
+        <input type="radio" id="yes" name="like" value="yes">
+        <label for="yes">True!</label><br>
+        <input type="radio" id="no" name="like" value="no">
+        <label for="no">False</label><br>
+        </div>
+        <br>
+        <br>
+        <div>
+            <label for="comments">Thoughts on calculators?</label>
+            <br>
+            <br>
+            <textarea name="comments" id="comments" rows="4"></textarea>
+        </div>
+        <br>
+        <br>
+        <button type="submit">Submit Review!</button>
+    </form>
+    
+</footer>    
+{% endblock content %}

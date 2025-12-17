@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Robert - Profile{% endblock %}
+
+
+{% block head_css %}
+     <link rel="stylesheet" href="{{ url_for('static', filename='rstyle.css') }}">
+{% endblock %}
+
+{% block content %}
+<br>
+<br>
+<br>
+<br>
+<h1>You want the Costco pizza!!!!</h1>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+
+<h2>Robert's</h2>
+<h2>Form</h2>
+<h2>Page!</h2>
+
+
+<br>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form action="" method="post">
+    <div>
+    <p>Are you hungry?</p>
+    <input type="radio" id="yes" name="hungry" value="yes">
+    <label for="yes">Yes!</label><br>
+    <input type="radio" id="no" name="hungry" value="no">
+    <label for="no"> No</label><br>
+    </div>
+
+    <div>
+    <label for="hungry">Are you ready to order?</label>
+    <input type="text" id="order" name="order" required>
+    </div>
+
+    <div>
+    <label for="type"> What kind of pizza? *:</label>
+    <select id="kind" name="kind" required>
+        <option value="Cheese">Cheese</option>
+        <option value="Pepperoni">Pepperoni</option>
+    </select>
+    </div>
+
+    <div>
+    <label for="type"> How much would you like? *:</label>
+    <select id="amo" name="amo" required>
+        <option value="Slice">Slice</option>
+        <option value="Whole">Whole pizza</option>
+        <option value="Multi">Multiple slices</option>
+    </select>
+    </div>
+    <button type="submit">Place order!</button>
+</form>
+{% endblock content %}

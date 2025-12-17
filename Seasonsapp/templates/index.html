@@ -1,0 +1,46 @@
+{% extends "base.html" %} {% block title %}{{super()}} - Class{% endblock %}
+{% block content %}
+
+<h1>Class made page</h1>
+
+<p>The current year is {{ year }}.</p>	
+  
+<p>The current month is {{ month }}.</p>
+
+{% if month in ["March", "April", "May"] %}
+      
+<p>It’s Springtime! 🌸</p>
+  
+{% elif month in ["June", "July", "August"] %}
+      
+<p>It’s Summer! ☀️</p>
+  
+{% elif month in ["September", "October", "November"] %}
+      
+<p>It’s Fall! 🍂</p>
+  
+{% else %}
+      
+<p>It’s Winter! ❄️</p>
+{% endif %}  
+
+<br>
+<br>
+<div class="button_pressed" style="width: 18rem;">
+    <h5 class="Warning">Probably don't want to push this button.</h5>      <!--borrowed your Button configuration, -->
+    <p class="button"></p>
+    <a href="{{url_for('button_pressed')}}" class="btn btn-primary">Push me!</a>
+</div>
+   
+
+    {% with messages = get_flashed_messages() %}                             <!--when I get a chance I need to ask Mr. Luppes about this.-->
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <div class="alert">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+ {% endblock %}

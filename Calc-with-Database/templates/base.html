@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <title>{% block title %}Base{% endblock %}</title>
+
+    {# Bootstrap #}
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    
+    {# Styles #}
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    {% block head_css %}{% endblock %}
+  </head>
+
+  <body>
+    <div id="{{ url_for('static', filename='stylecalc.css') }}">
+      <header>
+        <nav
+          class="navbar bg-dark border-bottom border-body"
+          data-bs-theme="dark"
+        >
+          <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('calc') }}">
+                </a
+            >
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNavAltMarkup"
+              aria-controls="navbarNavAltMarkup"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+              <div class="navbar-nav">
+                <a
+                  class="nav-link active"
+                  aria-current="page"
+                  href="{{url_for('calc')}}"
+                  >Home</a>
+
+                <a class="nav-link active" aria-current="page" href="{{url_for('resultrec') }}">History</a>
+                <a class="nav-link active" aria-current="page" href="{{url_for('admin_profiles') }}">Admin</a>
+
+
+              </div>
+            </div>
+          </div>
+        </nav>
+      </header>
+    </div>
+    <br />
+    <br />
+    <main>{% block content %}{% endblock %}</main>
+ 
+    <footer class="bg-dark mt-5 py-3 border-top">
+      <div class="container text-center">
+        <p class="mb-0">&copy; 2025 Calculator </p>
+      </div>
+ 
+    </footer>
+  </body>
+</html>

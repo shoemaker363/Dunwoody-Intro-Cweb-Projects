@@ -1,0 +1,32 @@
+body{
+    font-family: 'Times New Roman', Times, serif;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 10px;
+    background-image: url('cheesy.jpg'), url('pepporoni.jpg');
+    background-repeat: no-repeat, no-repeat;
+    background-size: 50%, 50%;
+    background-position: left, right;
+}
+h1{
+    font-size: 3em;
+    color: rgb(238, 219, 10);
+}
+h2{
+    font-size: 5em;
+    color: #0ce1fd;
+}
+
+.error{
+    color: rgb(247, 150, 5);
+}
+.success{
+    color: rgb(83, 179, 243);
+}
+form div{
+    margin: 10px 0;
+}
+label{
+    display: inline-block;
+    width: 120px;
+}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="success">WE GETTING PIZZA!!!!!!!</h2>
+
+
+<div>
+    <h3>Here is your order!</h3>
+    <p><strong>You Hungry:</strong> {{ "Yes" if hungry else "No" }}</p>
+    <p><strong>Are you ordering:</strong> {{ order }}</p>
+    <p><strong>Pizza Type:</strong> {{ kind }}</p>
+    <p><strong>Amount:</strong> {{ amo }}</p>
+
+</div>
+
+<a href="{{ url_for('robert') }}">Want to look at some pizza again?</a>
+
+{% endblock %}

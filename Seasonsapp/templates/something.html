@@ -1,0 +1,26 @@
+{% extends "base.html" %} {% block title %} {{ super() }} - Cards{% endblock %} {% block content
+%}
+
+<h1>Importing stuff with @app.route</h1>
+
+<h2></h2>
+<p>Was not entirely sure what to put here.</p>
+<p>But since we are here have a look at some puppies from pictures on pexels.com</p>
+<br>
+<br>
+<br>
+<div class="scroll-container">
+    <div class="scroll-track" style="width: 200px;" >
+        {% for image in images %}
+            <div class="image-item" >
+                <img src="{{ image }}" alt="puppies">              <!--not sure if this is what you wanted for number 3 and 4 on your rubric-->
+            </div>
+        {% endfor %}
+        {% for image in images %}
+            <div class="image-item">
+                <img src="{{ image }}" alt="puppies">
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

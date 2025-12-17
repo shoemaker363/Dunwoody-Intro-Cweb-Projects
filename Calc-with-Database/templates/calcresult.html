@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>Calculation History</h1>
+    
+    {% if error %}
+    <p class="error">{{error}}</p>
+    {% endif %}
+
+    <div>
+
+        <table class="table table-striped table-bordered">
+                
+            <thead class="table-dark">
+                <tr>
+
+                    <th>Equation</th>
+                    <th>Result</th>
+                    <th>Time</th>
+
+
+                </tr>
+            </thead>
+            <tbody>
+                {% for profile in profiles %}
+                <tr>
+
+                    <td>{{ profile.equation }}</td>
+                    <td>{{ profile.eval }}</td>
+                    <td>{{ profile.timestamp }}</td>
+
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+
+
+
+
+        </table>
+
+    {% if not profiles %}
+    <p class="text-muted">Go start calcamating!</p>
+    {% endif %}
+    </div>
+
+
+    
+
+</div>
+{% endblock %}

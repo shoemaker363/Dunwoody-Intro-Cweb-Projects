@@ -1,0 +1,37 @@
+{% extends "base.html" %} {% block title %}{{super()}} - Editorial{% endblock %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Editing</h2>
+    {% if error %}
+    <p class="error">{{error}}</p>
+    {% endif %}
+    
+
+    <form id="review" action="{{url_for('admin_profiles_edit')}}" method="post">
+        <input type="hidden" name="userId" id="userId" value="{{ user.id }}" />
+        
+        <div class="mt-4">
+            <label for="like">You like calculators?</label>
+            <div class="form-check">
+                <input class="form-check-label" type="radio" id="yes" name="like" value="yes"
+                    {{ 'checked' if user.like else '' }}>
+                <label class="form-check-label" for="yes">True!</label>
+            </div>
+            <div class="form-check-label">
+                <input class="form-check-label" type="radio" id="no" name="like" value="no"
+                    {{ 'checked' if not user.like else '' }}>
+                <label class="form-check-label" for="no">False</label>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <label for="comments" class="form-label">Thoughts on calculators?</label>
+            <textarea class="form-control" name="comments" id="comments" rows="4">{{ user.comments if user.comments else '' }}</textarea>
+        </div>
+        <br>
+        <br>
+        <button type="submit">Submit Review!</button>
+    </form>
+</div>
+{% endblock content %}

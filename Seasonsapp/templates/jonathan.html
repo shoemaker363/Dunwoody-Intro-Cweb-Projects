@@ -1,0 +1,44 @@
+{% extends "base.html" %} {% block title %}Jonathan - Profile{% endblock %}
+
+{% block head_css %}
+     <link rel="stylesheet" href="{{ url_for('static', filename='jstyle.css') }}">
+{% endblock %}
+
+{% block content %}
+
+
+<h1>Behold. . .The Chicken Bake!!!</h1>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form action="" method="post">
+    <div>
+    <p>Chicken Bake?</p>
+    <input type="radio" id="pos" name="yum" value="yes">
+    <label for="pos">Yes!</label><br>
+    <input type="radio" id="neg" name="yum" value="no">
+    <label for="neg"> No</label><br>
+    </div>
+
+    <div>
+    <label for="bake">Are you ready to order? *</label>
+    <input type="text" id="bake" name="bake" required>
+    </div>
+
+    <div>
+    <label for="type"> Chicken Bake? *:</label>
+    <select id="food" name="food" required>
+        <option value="Chicken Bake">Yes</option>
+    </select>
+    </div>
+    
+    <div>
+    <label for="num">How many Chicken Bakes would you like? *:</label>
+    <input type="number" id="num" name="num" min="1" max="69" required />
+    </div>
+    
+    <button type="submit">Place order!</button>
+</form>
+{% endblock %}
